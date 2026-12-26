@@ -1,6 +1,6 @@
 - [ ] album cover displaying
 - [ ] add cat theming
-- [ ] cat bars
+- [x] cat bars
 - [ ] whisker stuff
 - [ ] paws peak caps
 - [ ] cat walking on top of the bars

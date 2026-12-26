@@ -35,7 +35,7 @@
                                 source.connect(analyzer);
                                 analyzer.connect(audioCtx.destination);
 
-                                analyzer.fftSize = 1024;
+                                analyzer.fftSize = 32;
                                         
                                 fftSize: analyzer.smoothingTimeConstant = 0.65;
                                 data = new Uint8Array(analyzer.frequencyBinCount);
@@ -46,22 +46,45 @@
                         audioCtx.resume();
                 };
                 
+                function putcatearsonthebarsbecauseitlookscool(ctx, x, y, w, h){
+                        const eh = Math.min(h * 0.25, 15);
+                        const ew = w * 0.37;
+                        const gap = w - 2 * ew;
+
+                        ctx.beginPath();
+                        ctx.moveTo(x, y + h);
+                        ctx.lineTo(x, y);
+
+                        ctx.lineTo(x + ew / 2, y - eh);
+                        ctx.lineTo(x + ew, y);
+
+                        ctx.lineTo(x + ew + gap, y);
+
+                        ctx.lineTo(x + w - ew / 2, y - eh);
+                        ctx.lineTo(x + w, y);
+                        
+                        ctx.lineTo(x + w, y + h);
+                        ctx.closePath()
+                }
+
                 function draw(){
                         analyzer.getByteFrequencyData(data);
                         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
                         const barWidth = canvas.width / data.length;
+                        const headroomForEars = 15;
+
                         ctx.fillStyle = "#2e5e46";
                         for(let i = 0; i < data.length; i++){
                                 ctx.fillStyle = `hsl(${i / data.length * 360 + 5}, 80%, 60%)`;
-                                const height = ((data[i] / 255) * canvas.height) - (Math.sqrt(i / data.length) * (canvas.height * 0.15));
+                                const t = i / (data.length - 1);
+                                const height = ((data[i] / 255) * canvas.height - headroomForEars) - (Math.sqrt(i / data.length) * (canvas.height * 0.15));
+                                const x = i * barWidth;
+                                const y = canvas.height - height;
 
-                                ctx.fillRect(
-                                        i * barWidth,
-                                        canvas.height - height,
-                                        barWidth - 1,
-                                        height
-                                );
+                                putcatearsonthebarsbecauseitlookscool(ctx, x, y, barWidth - 1, height);
+                                ctx.fillStyle = `hsl(${t * 360 + 5}, 80%, 60%)`;
+                                ctx.fill();
                         }
                         requestAnimationFrame(draw);
                 }
