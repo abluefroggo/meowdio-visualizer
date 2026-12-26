@@ -1,1 +1,13 @@
-- [ ] thing to do
+- [ ] album cover displaying
+- [ ] add cat theming
+- [ ] cat bars
+- [ ] whisker stuff
+- [ ] paws peak caps
+- [ ] cat walking on top of the bars
+- [ ] yarn ball radial preset?
+- [ ] fishies <><
+- [ ] make ui look nicer
+- [ ] track info display
+- [ ] dragover / drop stuff
+- [ ] keyboard shortcuts
+
